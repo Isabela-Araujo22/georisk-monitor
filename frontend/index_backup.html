@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>GeoRisk Monitor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #4B0082, #1E90FF, #00008B);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4B0082;
+        }
+
+        p {
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #4B0082, #1E90FF);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .erro {
+            color: red;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .toggle {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: #1E90FF;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>GeoRisk Monitor</h1>
+    <p>Rotas seguras em tempo real</p>
+
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="text" id="sobrenome" placeholder="Sobrenome">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="telefone" placeholder="Telefone">
+
+    <input type="password" id="senha" placeholder="Senha">
+    <input type="password" id="confirmarSenha" placeholder="Confirmar senha">
+
+    <div id="mensagemErro" class="erro"></div>
+
+    <button onclick="validarCadastro()">Cadastrar</button>
+
+    <div class="toggle">
+        Já tem conta? Fazer login
+    </div>
+</div>
+
+<script>
+function validarCadastro() {
+    let nome = document.getElementById("nome").value;
+    let sobrenome = document.getElementById("sobrenome").value;
+    let email = document.getElementById("email").value;
+    let telefone = document.getElementById("telefone").value;
+    let senha = document.getElementById("senha").value;
+    let confirmarSenha = document.getElementById("confirmarSenha").value;
+
+    let erro = document.getElementById("mensagemErro");
+
+    let regexSenha = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    let regexTelefone = /^\(\d{2}\)\s\d{5}-\d{4}$/;
+
+    erro.innerText = "";
+
+    if (!regexSenha.test(senha)) {
+        erro.innerText = "A senha deve ter no mínimo 8 caracteres, 1 letra maiúscula e 1 número.";
+        return;
+    }
+
+    if (senha !== confirmarSenha) {
+        erro.innerText = "As senhas não são iguais.";
+        return;
+    }
+
+    if (!regexTelefone.test(telefone)) {
+        erro.innerText = "Telefone deve estar no formato (11) 91234-5678";
+        return;
+    }
+
+    // 👉 salvar usuário no navegador
+    localStorage.setItem("nomeUsuario", nome);
+
+    // 👉 redirecionar para mapa
+    window.location.href = "mapa.html";
+}
+</script>
+
+</body>
+</html>
